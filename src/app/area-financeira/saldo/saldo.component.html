@@ -4,8 +4,8 @@
   </div>
 
   <div class="corpo-card">
-    <span class="valor texto-xxxl">
-      {{ saldo() | currency:"BRL" }}
+    <span class="valor texto-xxxl" [appDestaqueValorNumerico]="saldo()">
+      {{ saldo() | currency: "BRL" }}
     </span>
   </div>
 </section>
