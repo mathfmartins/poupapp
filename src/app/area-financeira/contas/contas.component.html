@@ -11,13 +11,15 @@
             <app-conta [conta]="conta" />
           </li>
         } @empty {
-          <li aria-hidden="true">
-            Ainda não há contas criadas.
-          </li>
+          <li aria-hidden="true">Ainda não há contas criadas.</li>
         }
       </ul>
-  
-      <app-botao class="botao-adicionar-conta" texto="Adicionar conta" />
+
+      <app-botao class="botao-adicionar-conta">
+        <img src="icones/carteira.svg" alt="" class="icone-carteira" />
+
+        Adicionar conta
+      </app-botao>
     </div>
   </div>
 </section>
