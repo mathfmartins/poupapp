@@ -1,4 +1,8 @@
-<app-card title="Saldo">
+<app-card>
+  <ng-container card-titulo>
+    <img card-titulo src="icones/saldo.svg" alt="" />
+    <h2 card-titulo class="texto-lg">Saldo</h2>
+  </ng-container>
   <span
     class="valor texto-xxxl"
     [appDestaqueValorNumerico]="saldo()"

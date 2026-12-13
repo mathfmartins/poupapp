@@ -1,4 +1,8 @@
-<app-card title="Contas">
+<app-card>
+  <ng-container card-titulo>
+    <img src="icones/saldo.svg" alt="" />
+    <h2 class="texto-lg">Contas</h2>
+  </ng-container>
   <div class="contas-e-botao">
     <ul>
       @for (conta of contas(); track conta.nome) {

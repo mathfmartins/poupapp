@@ -1,4 +1,8 @@
-<app-card title="Movimentação financeira">
+<app-card>
+  <ng-container card-titulo>
+    <img src="icones/banco.svg" alt="" />
+    <h2 class="texto-lg">Movimentação financeira</h2>
+  </ng-container>
   <div class="transacoes-e-botao">
     <ul>
       @for (transacao of transacoes(); track transacao.id) {
