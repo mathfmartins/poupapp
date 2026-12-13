@@ -1,5 +1,14 @@
-<dialog #modal class="dialog">
+<dialog #modal class="dialog" (close)="close()">
   <button class="fechar-modal" (click)="close()">
     <img src="icones/fechar.svg" alt="Fechar" />
   </button>
+  <div class="conteudo">
+    <div class="cabecalho">
+      <ng-content select="[modal-cabecalho]"> Título padrão </ng-content>
+    </div>
+
+    <div>
+      <ng-content> Conteúdo padrão </ng-content>
+    </div>
+  </div>
 </dialog>
