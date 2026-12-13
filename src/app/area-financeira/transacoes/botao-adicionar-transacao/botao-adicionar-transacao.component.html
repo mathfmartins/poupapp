@@ -1,4 +1,5 @@
-<app-botao>
+<app-botao (click)="openModal()">
   <img src="icones/moeda.svg" alt="" class="icone-moeda" />
   Adicionar transação
 </app-botao>
+<app-modal [(open)]="open"></app-modal>
