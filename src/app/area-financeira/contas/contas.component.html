@@ -14,10 +14,6 @@
       }
     </ul>
 
-    <app-botao class="botao-adicionar-conta">
-      <img src="icones/carteira.svg" alt="" class="icone-carteira" />
-
-      Adicionar conta
-    </app-botao>
+    <app-adicionar-botao-adicionar-conta (conta)="contaCriada.emit($event)" />
   </div>
 </app-card>

@@ -5,5 +5,9 @@
     class="transacoes"
     [transacoes]="transacoes()"
   />
-  <app-contas class="contas" [contas]="contas" />
+  <app-contas
+    class="contas"
+    [contas]="contas()"
+    (contaCriada)="criaConta($event)"
+  />
 </div>

@@ -13,7 +13,7 @@ import { Transacao, TipoTransacao } from './compartilhados/transacao.model';
 })
 export class AreaFinanceiraComponent {
   saldo = 0;
-
+  contas = signal<Conta[]>([]);
   transacoes = signal([
     {
       id: '5',
@@ -57,25 +57,14 @@ export class AreaFinanceiraComponent {
     },
   ]);
 
-  contas: Conta[] = [
-    {
-      nome: 'Anybank',
-      saldo: 1000,
-    },
-    {
-      nome: 'Bytebank',
-      saldo: 0,
-    },
-    {
-      nome: 'Switch Bank',
-      saldo: 0,
-    },
-  ];
-
   processaTransacao(transacao: Transacao) {
     this.transacoes.update((transacoesAtuais) => [
       transacao,
       ...transacoesAtuais,
     ]);
+  }
+
+  criaConta(conta: Conta) {
+    this.contas.update((contasAtuais) => [conta, ...contasAtuais]);
   }
 }
