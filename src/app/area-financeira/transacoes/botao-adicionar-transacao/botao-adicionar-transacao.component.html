@@ -8,22 +8,39 @@
     <h2 class="text-xl">Adicionar transação</h2>
   </ng-container>
 
-  <form class="form text-md">
+  <form class="form text-md" (ngSubmit)="submit()" ngNativeValidate>
     <label class="label-grupo">
       Nome da transação
-      <input class="input" type="text" name="nome-transacao" />
+      <input
+        class="input"
+        type="text"
+        name="nome-transacao"
+        [(ngModel)]="templateDrivenForm.nome"
+      />
     </label>
 
     <fieldset class="grupo-tipo-transacao" required>
       <legend class="legend">Tipo da transação</legend>
 
       <label class="label-grupo-radio">
-        <input type="radio" name="tipo-transacao" required />
+        <input
+          type="radio"
+          name="tipo-transacao"
+          value="Saque"
+          [(ngModel)]="templateDrivenForm.tipo"
+          required
+        />
         Saque
       </label>
 
       <label class="label-grupo-radio">
-        <input type="radio" name="tipo-transacao" required />
+        <input
+          type="radio"
+          name="tipo-transacao"
+          value="Depósito"
+          [(ngModel)]="templateDrivenForm.tipo"
+          required
+        />
         Depósito
       </label>
     </fieldset>
@@ -37,13 +54,23 @@
         min="0.01"
         step="0.01"
         placeholder="R$ 500,00"
+        [(ngModel)]="templateDrivenForm.valor"
         required
       />
     </label>
 
     <label class="label-grupo">
       Data da transação
-      <input class="input" type="date" name="data-transacao" required />
+      <input
+        class="input"
+        type="date"
+        name="data-transacao"
+        (click)="openDatePicker($event)"
+        (keydown)="preventDateTyping($event)"
+        (paste)="$event.preventDefault()"
+        [(ngModel)]="templateDrivenForm.data"
+        required
+      />
     </label>
 
     <label class="label-grupo">
@@ -52,9 +79,10 @@
       <select
         name="conta-transacao"
         class="input select-conta-transacao"
+        [(ngModel)]="templateDrivenForm.conta"
         required
       >
-        <option value="" selected disabled>Selecione a conta</option>
+        <option value="" disabled>Selecione a conta</option>
 
         <option value="Anybank">Anybank</option>
         <option value="Bytebank">Bytebank</option>
