@@ -1,8 +1,9 @@
-import { afterRender, Component, output, signal } from '@angular/core';
+import { afterRender, Component, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { BotaoComponent } from '../../../compartilhados/botao/botao.component';
 import { ModalComponent } from '../../../compartilhados/modal/modal.component';
 import { TipoTransacao, Transacao } from '../../compartilhados/transacao.model';
+import { Conta } from '../../compartilhados/conta.model';
 
 @Component({
   selector: 'app-botao-adicionar-transacao',
@@ -19,7 +20,7 @@ export class BotaoAdicionarTransacaoComponent {
     data: '',
     conta: '',
   };
-
+  contas = input.required<Conta[]>();
   transacaoCriada = output<Transacao>();
 
   openModal(): void {

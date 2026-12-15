@@ -15,6 +15,7 @@
     </ul>
 
     <app-botao-adicionar-transacao
+      [contas]="contas()"
       (transacaoCriada)="transacaoCriada.emit($event)"
       class="botao-adicionar-transacao"
     />

@@ -82,10 +82,12 @@
         [(ngModel)]="templateDrivenForm.conta"
         required
       >
-        <option value="" disabled>Selecione a conta</option>
-
-        <option value="Anybank">Anybank</option>
-        <option value="Bytebank">Bytebank</option>
+        @for (conta of contas(); track conta.nome) {
+          <option [value]="conta.nome">{{ conta.nome }}</option>
+        } @empty {
+          <option value="Anybank">Anybank</option>
+          <option value="Bytebank">Bytebank</option>
+        }
       </select>
     </label>
 
