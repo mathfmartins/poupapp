@@ -1,5 +1,5 @@
 <div class="area-financeira">
-  <app-saldo class="saldo" [saldo]="saldo" />
+  <app-saldo class="saldo" [saldo]="saldoInicial()" />
   <app-transacoes
     (transacaoCriada)="processaTransacao($event)"
     class="transacoes"

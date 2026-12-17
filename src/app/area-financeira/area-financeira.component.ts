@@ -13,8 +13,6 @@ import { calculador } from './utils/calcula-saldo';
   styleUrl: './area-financeira.component.css',
 })
 export class AreaFinanceiraComponent {
-  saldo = 0;
-
   contasComSaldoInicial = signal<Conta[]>([]);
 
   contas = computed(() => {
@@ -26,6 +24,17 @@ export class AreaFinanceiraComponent {
         saldo: saldoAtualizado,
       };
     });
+  });
+
+  saldoInicial = computed(() => {
+    return this.contas().reduce((acc, conta) => {
+      if (conta.saldo < 0) {
+        acc -= conta.saldo;
+      } else {
+        acc += conta.saldo;
+      }
+      return acc;
+    }, 0);
   });
 
   calculaSaldoAtualizado(conta: Conta): number {
